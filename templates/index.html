@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Todo-or-Not-Todo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Todo-or-Not-Todo</h1>
+
+    <!-- Task Form -->
+    <form action="/add" method="POST" class="task-form">
+      <input type="text" name="task" placeholder="Enter a new task..." required>
+      <button type="submit">Add</button>
+    </form>
+
+    <!-- Task List -->
+    <ul class="task-list">
+      {% for task in tasks %}
+      <li class="task-item {{ 'completed' if task[2] else '' }}">
+        <span>{{ task[1] }}</span>
+        <div class="actions">
+          {% if not task[2] %}
+            <a href="/complete/{{ task[0] }}" class="btn complete">✔</a>
+          {% endif %}
+          <a href="/delete/{{ task[0] }}" class="btn delete">✖</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
